@@ -1,44 +1,57 @@
-import { PageObject } from "../PageObjects/PageObject.spec";
+const { PageObject } = require('../PageObjects/PageObject.spec');
 
-export class PageAction extends PageObject {
-    constructor(page,expect){
-        super(page,expect)
+class PageAction extends PageObject {
+    constructor(page, expect) {
+        super(page, expect);
     }
-// in pageaction we perform actions/fill on locators
-    async enterusername(username){
+
+    async enterusername(username) {
         await this.username.fill(username);
     }
-    async enterpassword(password){
+
+    async enterpassword(password) {
         await this.password.fill(password);
     }
-    async clickloginbutton(){
+
+    async clickloginbutton() {
         await this.loginbutton.click();
     }
-    async clickaddtocart(){
+
+    async clickaddtocart() {
         await this.addtocart.click();
     }
-    async clickaddtocarticon(){
+
+    async clickaddtocarticon() {
         await this.addtocarticon.click();
     }
-    async clickcheckout(){
+
+    async clickcheckout() {
         await this.checkout.click();
     }
-    async enterfirstname(firstname){
+
+    async enterfirstname(firstname) {
         await this.firstname.fill(firstname);
     }
-    async enterlastname(lastname){
+
+    async enterlastname(lastname) {
         await this.lastname.fill(lastname);
     }
-    async enterzipcode(zipcode){
+
+    async enterzipcode(zipcode) {
         await this.zipcode.fill(zipcode);
     }
-    async clickcontinue(){
+
+    async clickcontinue() {
         await this.continue.click();
     }
-    async clickfinish(){
+
+    async clickfinish() {
         await this.finish.click();
     }
-    async clickbacktohome(){
+
+    async clickbacktohome() {
         await this.backtohome.click();
     }
 }
+
+module.exports = { PageAction };

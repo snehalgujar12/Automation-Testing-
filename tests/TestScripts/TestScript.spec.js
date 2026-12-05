@@ -1,13 +1,11 @@
-const {test,expect}=require("@playwright/test");
-const {PageAction}=require('../PageActions/PageAction.spec.js')// create method for PageAction
+const { test, expect } = require('@playwright/test');
+const { PageAction } = require('../PageActions/PageAction.spec');
 
-test.describe('saucedemo',() =>{
+test.describe('saucedemo', () => {
+    test('Sauce Demo test', async ({ page }) => {
+        const pageActionRef = new PageAction(page, expect);
 
-    test('Sauce Demo test',async ({page})=>{
-
-        const pageActionRef= new PageAction(page,expect);//write all filled data in the method of PageAction
-
-        await pageActionRef.launchbrowserandgotourl('https://www.saucedemo.com/')
+        await pageActionRef.launchbrowserandgotourl('https://www.saucedemo.com/');
         await pageActionRef.enterusername('standard_user');
         await pageActionRef.enterpassword('secret_sauce');
         await pageActionRef.clickloginbutton();
@@ -23,4 +21,3 @@ test.describe('saucedemo',() =>{
         await pageActionRef.clickbacktohome();
     });
 });
-
