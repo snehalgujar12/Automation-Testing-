@@ -1,5 +1,5 @@
 const {test,expect}=require("@playwright/test");
-const {PageAction}=require('../PageActions/PageAction.spec.js')// create method for PageAction
+const {PageAction}=require('../PageActions/PageAction')// create method for PageAction
 
 test.describe('saucedemo',() =>{
 
